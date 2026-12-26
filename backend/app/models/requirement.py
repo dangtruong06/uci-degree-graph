@@ -44,7 +44,21 @@ class Requirement(Base):
         passive_deletes=True
     )
 
+    courses: Mapped[list["RequirementCourse"]] = relationship(
+        back_populates="requirement",
+        cascade="all, delete-orphan",
+        passive_deletes=True
+    )
 
+class RequirementCourse(Base):
+    __tablename__ = "requirement_courses"
 
-# class RequirementCourse(Base):
-#     __tablename__ = "requirements_courses"
+    requirement_id: Mapped[int] = mapped_column(ForeignKey("requirements.id", ondelete="CASCADE"), primary_key=True)
+    course_id: Mapped[str] = mapped_column(primary_key=True, index=True)
+    constraints: Mapped[dict[str, Any] | None] = mapped_column(
+        JSONB(none_as_null=True)
+    )
+    requirement: Mapped["Requirement"] = relationship(
+        back_populates="courses"
+    )
+
