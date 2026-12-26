@@ -54,7 +54,7 @@ class RequirementCourse(Base):
     __tablename__ = "requirement_courses"
 
     requirement_id: Mapped[int] = mapped_column(ForeignKey("requirements.id", ondelete="CASCADE"), primary_key=True)
-    course_id: Mapped[str] = mapped_column(primary_key=True, index=True)
+    course_id: Mapped[str] = mapped_column(ForeignKey("courses.id"), primary_key=True, index=True)
     constraints: Mapped[dict[str, Any] | None] = mapped_column(
         JSONB(none_as_null=True)
     )
